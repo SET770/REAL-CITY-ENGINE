@@ -9,11 +9,19 @@ data/exports/
 *.blend
 *.glb
 *.gltf
-*. Godot/
-.cache/
+
+# Godot
+.godot/
+.import/
+
+# Python e notebooks
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
-.env
 .venv/
 venv/
+
+# Segredos e configurações locais
+.env
+.env.*
+!.env.example
