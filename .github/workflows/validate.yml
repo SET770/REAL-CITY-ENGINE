@@ -21,11 +21,25 @@ jobs:
           python-version: "3.11"
       - name: Check Python syntax
         run: python -m compileall -q pipeline
-      - name: Validate notebook JSON
-        run: python -c "import json; json.load(open('notebooks/01_import_center_kaggle.ipynb', encoding='utf-8'))"
+      - name: Validate all notebook JSON files
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          notebooks = sorted(Path("notebooks").glob("*.ipynb"))
+          assert notebooks, "No notebooks found"
+          for path in notebooks:
+              with path.open(encoding="utf-8") as stream:
+                  data = json.load(stream)
+              assert data.get("nbformat") == 4, f"Invalid notebook: {path}"
+              print(f"OK {path}")
+          PY
       - name: Check required project files
         run: |
           test -f README.md
           test -f docs/ROADMAP.md
           test -f pipeline/osm_import/import_center.py
+          test -f pipeline/validate_outputs.py
+          test -f pipeline/package_outputs.py
+          test -f pipeline/scene/build_scene.py
           test -f requirements.txt
