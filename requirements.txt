@@ -4,3 +4,4 @@ geopandas>=1.0,<2
 pyogrio>=0.9
 shapely>=2.0
 pandas>=2.2
+trimesh>=4.4,<5
