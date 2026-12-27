@@ -1,0 +1,19 @@
+# Dados geográficos e artefatos grandes
+data/raw/
+data/processed/
+data/exports/
+*.osm
+*.pbf
+*.gpkg
+*.mbtiles
+*.blend
+*.glb
+*.gltf
+*. Godot/
+.cache/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.env
+.venv/
+venv/
